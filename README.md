@@ -6,7 +6,7 @@ Dijital gardırop ve kombin oluşturma uygulaması. İstanbul Medeniyet Ünivers
 
 
 
-\*\*Dil:\*\* C++17 (tek ana dil) · \*\*Derleme:\*\* CMake · \*\*Veri:\*\* JSON · \*\*Arayüz:\*\* komut satırı (CLI)
+\*\*Dil:\*\* C++17 (tek ana dil) · \*\*Derleme:\*\* CMake · \*\*Veri:\*\* JSON · \*\Arayüz:\*\ Qt 6 Widgets (GUI) ve komut satırı (CLI)
 
 
 
@@ -39,6 +39,12 @@ Kullanıcı kıyafet kataloğunu arayabilir, filtreleyebilir, sıralayabilir. Se
 \- 60 ürünlük örnek veri ve 100/500/1000/5000 ürünlük sentetik veri üretici
 
 \- Performans ölçüm programı
+
+\- Qt arayüzü: ürün kartları, arama (Trie önerili), filtre ve sıralama
+
+\- Kombin panosu: kategori kuralı (her kategoriden 1, aksesuar en fazla 3), Undo/Redo, kaydetme
+
+\- "Uyumlu ürünler" penceresi (BFS) ve "Sonra bak" inceleme sırası (Queue)
 
 
 
@@ -234,11 +240,15 @@ src/cli/       komut satırı uygulaması
 
 src/tools/     veri üretici (style\_gen) ve ölçüm (style\_bench)
 
+src/gui/       Qt arayüzü
+
 tests/         22 test programı (kendi mini test altyapımız)
 
 docs/          karmaşıklık analizi
 
 data/          örnek veri
+
+
 
 ```
 
@@ -260,13 +270,10 @@ data/          örnek veri
 
 
 
-\- Ön ek araması adın başından eşleşir ("Pantolon" yazınca "Siyah Pantolon" bulunmaz).
-
 \- Kural geniş olduğundan graf yoğundur (çiftlerin yaklaşık %37'si bağlı), graf kurma O(n²); 5000 üründe ölçümde atlanır.
 
 \- Fiyat filtresinde dizi her sorguda yeniden sıralanır.
 
-\- Grafik arayüz henüz yok.
 
 
 
