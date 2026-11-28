@@ -16,6 +16,8 @@
 #include <QPainter>
 #include <QPushButton>
 #include <QResizeEvent>
+#include <QMessageBox>
+#include "AddClothingDialog.h"
 #include <QScrollArea>
 #include <QSet>
 #include <QStatusBar>
@@ -79,7 +81,13 @@ CatalogWindow::CatalogWindow(const QString& sourceDir, QWidget* parent)
     // --- Başlık ve arama ---
     QLabel* title = new QLabel("Style Studio");
     title->setStyleSheet("font-size: 28px; font-weight: 600;");
-    root->addWidget(title);
+    QHBoxLayout* header = new QHBoxLayout;
+    header->addWidget(title);
+    header->addStretch();
+    QPushButton* addClothingBtn = new QPushButton("+ Kıyafet ekle");
+    header->addWidget(addClothingBtn);
+    root->addLayout(header);
+    connect(addClothingBtn, &QPushButton::clicked, this, [this] { addUserClothing(); });
 
     search_ = new QLineEdit;
     search_->setPlaceholderText("Ürün ara (ör. pantolon, tişört)...");
@@ -369,4 +377,30 @@ void CatalogWindow::queueForLater(int id) {
 void CatalogWindow::resizeEvent(QResizeEvent* event) {
     QMainWindow::resizeEvent(event);
     if (grid_) refresh();  // sütun sayısını yeni genişliğe göre ayarla
+}
+
+bool CatalogWindow::saveClothes() {
+    ClothingCollection out;
+    for (const Clothing& c : items_.all()) out.add(c);
+    return JsonManager::saveClothes((sourceDir_ + "/data/clothes.json").toStdString(), out);
+}
+
+void CatalogWindow::addUserClothing() {
+    AddClothingDialog dlg(items_.nextId(), sourceDir_, this);
+    if (dlg.exec() != QDialog::Accepted) return;
+
+    const Clothing c = dlg.result();
+    const AddResult r = items_.add(c);  // AVL + Trie (kelime başı anahtarlar) birlikte güncellenir
+    if (r != AddResult::Added) {
+        QMessageBox::warning(this, "Eklenemedi",
+                             "Ürün eklenemedi (geçersiz ad, fiyat ya da çakışan ID).");
+        return;
+    }
+    recommender_.onAdded(c.id);  // graf kenarları
+    const bool saved = saveClothes();
+    refresh();
+    panel_->refresh();
+    statusBar()->showMessage(saved
+        ? QString("\"%1\" eklendi ve kaydedildi").arg(QString::fromStdString(c.name))
+        : QString("Eklendi ama dosyaya yazılamadı"));
 }

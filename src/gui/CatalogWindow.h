@@ -40,6 +40,8 @@ private:
     void addToOutfit(int id);          // kategori kuralıyla kombine ekler
     void showRecommendations(int id);  // BFS önerileri penceresi
     void queueForLater(int id);        // inceleme sırasına ekler
+    void addUserClothing();            // "Kıyafet ekle" formu
+    bool saveClothes();                // clothes.json'u günceller
 
     QString sourceDir_;
     style::ClothingManager items_;

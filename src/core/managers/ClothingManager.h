@@ -44,6 +44,13 @@ public:
     std::size_t size() const { return store_.size(); }
     bool empty() const { return store_.empty(); }
 
+    // Bir sonraki serbest ID: en büyük ID + 1 (boşsa 1001).
+    int nextId() const {
+        int maxId = 1000;
+        store_.inOrder([&maxId](int id, const Clothing&) { if (id > maxId) maxId = id; });
+        return maxId + 1;
+    }
+
     // AVL ağacının yüksekliği (denge kanıtı için).
     int treeHeight() const { return store_.height(); }
 

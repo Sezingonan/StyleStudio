@@ -5,6 +5,7 @@ add_executable(style_gui
     CatalogWindow.cpp CatalogWindow.h
     OutfitPanel.cpp OutfitPanel.h
     ReviewPanel.cpp ReviewPanel.h
+    AddClothingDialog.cpp AddClothingDialog.h
     GuiCommon.h)
 target_link_libraries(style_gui PRIVATE style_core Qt6::Widgets)
 
