@@ -126,7 +126,17 @@ build\_release\\src\\tools\\style\_bench.exe
 
 ```
 
+## Grafik arayüz (Qt) derleme
 
+Qt 6 (MSVC 64-bit) kurulu olmalı. Yol kendi kurulumuna göre değişebilir:
+
+```
+cmake -S . -B build_gui -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=C:\Qt\6.12.1\msvc2022_64
+cmake --build build_gui
+C:\Qt\6.12.1\msvc2022_64\bin\windeployqt.exe build_gui\src\gui\style_gui.exe
+build_gui\src\gui\style_gui.exe
+
+```
 
 \## Çalıştırma
 
@@ -198,7 +208,7 @@ Kategori, renk, stil ve mevsim değerleri İngilizce enum adlarıdır: `Top, Bot
 
 
 
-<!-- Ekran görüntüsü: docs/screenshot-cli.png -->
+![Style Studio](docs/screenshot-gui.png)
 
 
 
@@ -238,9 +248,11 @@ src/core/      çekirdek kütüphane (yapılar, algoritmalar, yöneticiler, JSON
 
 src/cli/       komut satırı uygulaması
 
+src/gui/       Qt arayüzü (katalog, kombin panosu, inceleme sırası)
+
 src/tools/     veri üretici (style\_gen) ve ölçüm (style\_bench)
 
-src/gui/       Qt arayüzü
+
 
 tests/         22 test programı (kendi mini test altyapımız)
 

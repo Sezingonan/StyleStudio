@@ -164,9 +164,9 @@ Bu garanti AVL'nin dengeli olmasından gelir. Sıradan BST'de sıralı ekleme O(
 
 | ReviewQueue processNext | O(s · (log q + log n)) | s = atlanan silinmiş ürün sayısı |
 
-| ClothingManager add / remove / findById | O(L log σ + log n) / aynı / O(log n) | Trie + AVL |
+| ClothingManager add / remove | O(w · L log σ + log n) | w = addaki kelime sayısı (kelime başı anahtarlar Trie'ye ayrı eklenir) |
 
-| ClothingManager suggestByName | O(L log σ + k·D + k log n) | Trie önerisi + k AVL araması |
+| ClothingManager suggestByName | O(L log σ + k·D + k log n) | Aynı ürün birden çok anahtardan gelebildiği için tekrarlar elenir; benzersiz sonuç k'dan azsa Trie'den daha fazlası istenir. |
 
 | queryCatalog (fiyat filtreli) | O(n log n) ortalama | Quick Sort + 2 Binary Search + filtre + sonuç sıralama O(r log r) |
 
