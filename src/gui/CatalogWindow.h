@@ -42,6 +42,7 @@ private:
     void queueForLater(int id);        // inceleme sırasına ekler
     void addUserClothing();            // "Kıyafet ekle" formu
     bool saveClothes();                // clothes.json'u günceller
+    void deleteUserClothing(int id);   // sadece kullanıcının eklediği ürünler
 
     QString sourceDir_;
     style::ClothingManager items_;

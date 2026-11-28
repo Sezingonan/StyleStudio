@@ -279,6 +279,13 @@ QWidget* CatalogWindow::makeCard(const Clothing& c) {
     QPushButton* later = new QPushButton("Sonra bak");
     connect(later, &QPushButton::clicked, this, [this, id] { queueForLater(id); });
     lay->addWidget(later);
+    if (c.isUserAdded) {
+        QPushButton* del = new QPushButton("Sil");
+        del->setStyleSheet("QPushButton { background: #8B3A3A; }"
+                           "QPushButton:hover { background: #A64B4B; }");
+        connect(del, &QPushButton::clicked, this, [this, id] { deleteUserClothing(id); });
+        lay->addWidget(del);
+    }
     return card;
 }
 
@@ -403,4 +410,24 @@ void CatalogWindow::addUserClothing() {
     statusBar()->showMessage(saved
         ? QString("\"%1\" eklendi ve kaydedildi").arg(QString::fromStdString(c.name))
         : QString("Eklendi ama dosyaya yazılamadı"));
+}
+
+void CatalogWindow::deleteUserClothing(int id) {
+    const Clothing* c = items_.findById(id);
+    if (!c || !c->isUserAdded) return;  // hazır ürünler silinemez
+
+    const QString name = QString::fromStdString(c->name);
+    if (QMessageBox::question(this, "Ürünü sil",
+            QString("\"%1\" silinsin mi?").arg(name)) != QMessageBox::Yes)
+        return;
+
+    editor_.remove(id);          // açık kombindeyse çıkar
+    if (!items_.remove(id)) return;
+    recommender_.onRemoved(id);  // graf düğümü ve kenarları
+    const bool saved = saveClothes();
+    refresh();
+    panel_->refresh();
+    reviewPanel_->refresh();
+    statusBar()->showMessage(saved ? QString("\"%1\" silindi").arg(name)
+                                   : QString("Silindi ama dosyaya yazılamadı"));
 }
