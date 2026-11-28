@@ -3,6 +3,10 @@
 #include <QComboBox>
 #include <QCompleter>
 #include <QDockWidget>
+#include <QDialog>
+#include <QTabWidget>
+#include <QIcon>
+#include <QListWidget>
 #include <QDoubleSpinBox>
 #include <QFrame>
 #include <QGridLayout>
@@ -27,6 +31,7 @@
 #include "storage/JsonManager.h"
 #include "GuiCommon.h"
 #include "OutfitPanel.h"
+#include "ReviewPanel.h"
 #include "storage/OutfitStorage.h"
 
 using namespace style;
@@ -47,10 +52,11 @@ CatalogWindow::CatalogWindow(const QString& sourceDir, QWidget* parent)
     LoadReport report = JsonManager::loadClothes(
         (sourceDir + "/data/clothes.json").toStdString(), collection);
     if (report.ok()) items_.loadFrom(collection);
+    recommender_.rebuild();  // uyumluluk grafı (BFS için)
 
     setWindowTitle("Style Studio");
     resize(1400, 780);
-    setStyleSheet(
+        setStyleSheet(
         "QMainWindow, QWidget#host { background-color: #F5F0E8; }"
         "QLabel { color: #3B2A20; }"
         "QLineEdit, QComboBox, QDoubleSpinBox { background: #FBF8F2; color: #3B2A20;"
@@ -63,6 +69,8 @@ CatalogWindow::CatalogWindow(const QString& sourceDir, QWidget* parent)
         "  border-radius: 6px; }"
         "QListWidget::item:selected { background: #D9CBB8; color: #3B2A20; }"
         "QPushButton:disabled { background: #BFB3A3; color: #F5F0E8; }"
+        "QTabBar::tab { background: #E8DECF; color: #3B2A20; padding: 6px 12px; }"
+        "QTabBar::tab:selected { background: #FBF8F2; }"
         "QScrollArea { border: none; }");
 
     QWidget* central = new QWidget;
@@ -138,12 +146,20 @@ CatalogWindow::CatalogWindow(const QString& sourceDir, QWidget* parent)
 
     // Sağ taraftaki kombin panosu
     panel_ = new OutfitPanel(items_, editor_, outfits_, sourceDir_);
-    QDockWidget* dock = new QDockWidget("Kombin", this);
-    dock->setWidget(panel_);
+    reviewPanel_ = new ReviewPanel(items_, reviewQueue_, sourceDir_);
+    QTabWidget* tabs = new QTabWidget;
+    tabs->addTab(panel_, "Kombin");
+    tabs->addTab(reviewPanel_, "İnceleme sırası");
+    QDockWidget* dock = new QDockWidget("Panel", this);
+    dock->setWidget(tabs);
     dock->setFeatures(QDockWidget::NoDockWidgetFeatures);
     addDockWidget(Qt::RightDockWidgetArea, dock);
     connect(panel_, &OutfitPanel::message, this,
             [this](const QString& m) { statusBar()->showMessage(m); });
+    connect(reviewPanel_, &ReviewPanel::message, this,
+            [this](const QString& m) { statusBar()->showMessage(m); });
+    connect(reviewPanel_, &ReviewPanel::addToOutfitRequested, this,
+            [this](int id) { addToOutfit(id); });
 
     // --- Olaylar ---
     connect(search_, &QLineEdit::textChanged, this, &CatalogWindow::updateSuggestions);
@@ -241,23 +257,108 @@ QWidget* CatalogWindow::makeCard(const Clothing& c) {
     lay->addWidget(new QLabel(catText(c.category) + " · " + colText(c.color)));
     lay->addWidget(new QLabel(QString::number(c.price, 'f', 0) + " TL"));
 
-    QPushButton* add = new QPushButton("Kombine ekle");
     const int id = c.id;
-    connect(add, &QPushButton::clicked, this, [this, id] {
-        switch (placeInOutfit(editor_, items_, id)) {
-            case PlaceResult::Added:
-                panel_->refresh();
-                statusBar()->showMessage(QString("Kombine eklendi (%1 ürün)").arg(editor_.size()));
-                break;
-            case PlaceResult::Replaced:
-                panel_->refresh();
-                statusBar()->showMessage("Aynı kategorideki ürünle değiştirildi");
-                break;
-            case PlaceResult::Rejected:
-                statusBar()->showMessage("Eklenemedi: ürün zaten kombinde ya da aksesuar sınırı (3) dolu");
-                break;
-        }
-    });
+    QPushButton* add = new QPushButton("Kombine ekle");
+    connect(add, &QPushButton::clicked, this, [this, id] { addToOutfit(id); });
     lay->addWidget(add);
+
+    QPushButton* rec = new QPushButton("Uyumlu ürünler");
+    connect(rec, &QPushButton::clicked, this, [this, id] { showRecommendations(id); });
+    lay->addWidget(rec);
+    QPushButton* later = new QPushButton("Sonra bak");
+    connect(later, &QPushButton::clicked, this, [this, id] { queueForLater(id); });
+    lay->addWidget(later);
     return card;
+}
+
+void CatalogWindow::addToOutfit(int id) {
+    switch (placeInOutfit(editor_, items_, id)) {
+        case PlaceResult::Added:
+            panel_->refresh();
+            statusBar()->showMessage(QString("Kombine eklendi (%1 ürün)").arg(editor_.size()));
+            break;
+        case PlaceResult::Replaced:
+            panel_->refresh();
+            statusBar()->showMessage("Aynı kategorideki ürünle değiştirildi");
+            break;
+        case PlaceResult::Rejected:
+            statusBar()->showMessage("Eklenemedi: ürün zaten kombinde ya da aksesuar sınırı (3) dolu");
+            break;
+    }
+}
+
+void CatalogWindow::showRecommendations(int id) {
+    const Clothing* start = items_.findById(id);
+    if (!start) return;
+
+    // BFS: seviye 2'ye kadar, her kategoriden en fazla 5 öneri
+    const auto suggestions = recommender_.recommendByCategory(id, 2, 5);
+
+    QDialog* dlg = new QDialog(this);
+    dlg->setAttribute(Qt::WA_DeleteOnClose);
+    dlg->setWindowTitle("Uyumlu ürünler");
+    dlg->resize(460, 600);
+    QVBoxLayout* lay = new QVBoxLayout(dlg);
+
+    QLabel* head = new QLabel(QString("Seçilen: %1\nBFS ile bulunan uyumlu ürünler:")
+                                  .arg(QString::fromStdString(start->name)));
+    head->setWordWrap(true);
+    lay->addWidget(head);
+
+    QListWidget* list = new QListWidget;
+    list->setIconSize(QSize(48, 60));
+    lay->addWidget(list, 1);
+
+    if (suggestions.empty()) {
+        list->addItem("Uyumlu ürün bulunamadı.");
+    }
+    bool first = true;
+    Category current = Category::Top;
+    for (const auto& s : suggestions) {
+        if (first || s.item.category != current) {
+            QListWidgetItem* header = new QListWidgetItem(catText(s.item.category));
+            header->setFlags(Qt::NoItemFlags);  // seçilemez başlık
+            QFont f = header->font();
+            f.setBold(true);
+            header->setFont(f);
+            list->addItem(header);
+            current = s.item.category;
+            first = false;
+        }
+        QListWidgetItem* row = new QListWidgetItem(
+            QString("%1\n%2 TL  ·  %3")
+                .arg(QString::fromStdString(s.item.name))
+                .arg(s.item.price, 0, 'f', 0)
+                .arg(s.level == 1 ? "doğrudan uyumlu" : "dolaylı uyumlu"));
+        row->setIcon(QIcon(productPixmap(s.item, sourceDir_, 48, 60)));
+        row->setData(Qt::UserRole, s.item.id);
+        list->addItem(row);
+    }
+
+    QHBoxLayout* buttons = new QHBoxLayout;
+    QPushButton* addBtn = new QPushButton("Kombine ekle");
+    QPushButton* closeBtn = new QPushButton("Kapat");
+    buttons->addWidget(addBtn);
+    buttons->addWidget(closeBtn);
+    lay->addLayout(buttons);
+
+    auto addSelected = [this, list] {
+        QListWidgetItem* row = list->currentItem();
+        if (!row || !row->data(Qt::UserRole).isValid()) return;
+        addToOutfit(row->data(Qt::UserRole).toInt());
+    };
+    connect(addBtn, &QPushButton::clicked, dlg, addSelected);
+    connect(list, &QListWidget::itemDoubleClicked, dlg, addSelected);
+    connect(closeBtn, &QPushButton::clicked, dlg, &QDialog::close);
+    dlg->show();
+}
+
+void CatalogWindow::queueForLater(int id) {
+    if (reviewQueue_.enqueue(id)) {
+        reviewPanel_->refresh();
+        statusBar()->showMessage(
+            QString("Sıraya eklendi (%1 ürün bekliyor)").arg(reviewQueue_.size()));
+    } else {
+        statusBar()->showMessage("Bu ürün zaten sırada");
+    }
 }

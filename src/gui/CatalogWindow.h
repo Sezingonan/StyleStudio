@@ -6,6 +6,8 @@
 #include "managers/ClothingManager.h"
 #include "managers/OutfitEditor.h"
 #include "managers/OutfitManager.h"
+#include "managers/RecommendationManager.h"
+#include "managers/ReviewQueue.h"
 
 class QComboBox;
 class QDoubleSpinBox;
@@ -15,6 +17,7 @@ class QLineEdit;
 class QStringListModel;
 class QWidget;
 class OutfitPanel;
+class ReviewPanel;
 
 // Katalog ekranı: arama, filtre, sıralama ve ürün kartları ızgarası.
 class CatalogWindow : public QMainWindow {
@@ -29,12 +32,18 @@ private slots:
 private:
     QWidget* makeCard(const style::Clothing& c);
     QPixmap cardPixmap(const style::Clothing& c) const;
+    void addToOutfit(int id);          // kategori kuralıyla kombine ekler
+    void showRecommendations(int id);  // BFS önerileri penceresi
+    void queueForLater(int id);        // inceleme sırasına ekler
 
     QString sourceDir_;
     style::ClothingManager items_;
+    style::RecommendationManager recommender_{items_};  // BFS önerileri
     style::OutfitEditor editor_;  // üzerinde çalışılan kombin
     style::OutfitManager outfits_;  // kayıtlı kombinler
     OutfitPanel* panel_ = nullptr;
+    style::ReviewQueue reviewQueue_;  // "sonra bak" sırası (Queue)
+    ReviewPanel* reviewPanel_ = nullptr;
 
     QLineEdit* search_ = nullptr;
     QComboBox* category_ = nullptr;
