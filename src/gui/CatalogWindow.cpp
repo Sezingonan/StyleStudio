@@ -15,6 +15,7 @@
 #include <QLineEdit>
 #include <QPainter>
 #include <QPushButton>
+#include <QResizeEvent>
 #include <QScrollArea>
 #include <QSet>
 #include <QStatusBar>
@@ -41,7 +42,6 @@ using namespace gui;
 namespace {
 
 const int kMaxCards = 60;
-const int kColumns = 4;
 
 }  // namespace
 
@@ -224,9 +224,12 @@ void CatalogWindow::refresh() {
         delete item;
     }
 
+    // Sütun sayısı: ızgara alanının genişliğine göre (kart 200 px + boşluk)
+    const int usable = std::max(400, width() - 380);  // sağ panel ~380 px
+    const int columns = std::max(1, usable / 215);
     const int shown = static_cast<int>(std::min<std::size_t>(result.size(), kMaxCards));
     for (int i = 0; i < shown; ++i) {
-        grid_->addWidget(makeCard(result[static_cast<std::size_t>(i)]), i / kColumns, i % kColumns);
+        grid_->addWidget(makeCard(result[static_cast<std::size_t>(i)]), i / columns, i % columns);
     }
 
     QString info = QString("%1 ürün bulundu").arg(result.size());
@@ -361,4 +364,9 @@ void CatalogWindow::queueForLater(int id) {
     } else {
         statusBar()->showMessage("Bu ürün zaten sırada");
     }
+}
+
+void CatalogWindow::resizeEvent(QResizeEvent* event) {
+    QMainWindow::resizeEvent(event);
+    if (grid_) refresh();  // sütun sayısını yeni genişliğe göre ayarla
 }

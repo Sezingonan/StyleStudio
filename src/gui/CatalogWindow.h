@@ -16,14 +16,19 @@ class QLabel;
 class QLineEdit;
 class QStringListModel;
 class QWidget;
+class QResizeEvent;
 class OutfitPanel;
 class ReviewPanel;
 
 // Katalog ekranı: arama, filtre, sıralama ve ürün kartları ızgarası.
 class CatalogWindow : public QMainWindow {
     Q_OBJECT
+
 public:
     explicit CatalogWindow(const QString& sourceDir, QWidget* parent = nullptr);
+
+protected:
+    void resizeEvent(QResizeEvent* event) override;
 
 private slots:
     void refresh();                              // filtreleri uygula, kartları yeniden çiz

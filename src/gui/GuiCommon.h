@@ -1,5 +1,6 @@
 #pragma once
 #include <QColor>
+#include <QFont>
 #include <QPainter>
 #include <QPixmap>
 #include <QRgb>
@@ -51,6 +52,10 @@ inline QPixmap productPixmap(const style::Clothing& c, const QString& sourceDir,
     pm.fill(bg);
     QPainter p(&pm);
     p.setPen(bg.lightness() < 128 ? QColor("#F5F0E8") : QColor("#3B2A20"));
+    QFont font = p.font();
+    font.setPointSize(w >= 100 ? 11 : 8);
+    font.setBold(true);
+    p.setFont(font);
     p.drawText(QRect(4, 4, w - 8, h - 8), Qt::AlignCenter | Qt::TextWordWrap,
                w >= 100 ? QString::fromStdString(c.name) : QString());
     return pm;
