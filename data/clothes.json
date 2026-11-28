@@ -718,17 +718,5 @@
     "productUrl": "",
     "season": "Winter",
     "style": "Classic"
-  },
-  {
-    "category": "Bottom",
-    "color": "Pink",
-    "id": 1061,
-    "imagePath": "images/1061.jpg",
-    "isUserAdded": true,
-    "name": "Pembe Etek Denemesi",
-    "price": 800.0,
-    "productUrl": "",
-    "season": "All",
-    "style": "Casual"
   }
 ]
