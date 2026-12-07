@@ -11,7 +11,8 @@ int main() {
     // Bozuk JSON: çökmek yerine istisna (exception) fırlatmalı
     bool caught = false;
     try {
-	(void)nlohmann::json::parse("{ bozuk json");
+	auto ignored = nlohmann::json::parse("{ bozuk json");
+(void)ignored;
     } catch (const nlohmann::json::parse_error&) {
         caught = true;
     }

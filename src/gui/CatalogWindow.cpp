@@ -58,21 +58,29 @@ CatalogWindow::CatalogWindow(const QString& sourceDir, QWidget* parent)
 
     setWindowTitle("Style Studio");
     resize(1400, 780);
-        setStyleSheet(
-        "QMainWindow, QWidget#host { background-color: #F5F0E8; }"
-        "QLabel { color: #3B2A20; }"
-        "QLineEdit, QComboBox, QDoubleSpinBox { background: #FBF8F2; color: #3B2A20;"
-        "  border: 1px solid #D9CBB8; border-radius: 6px; padding: 5px; }"
-        "QFrame#card { background: #FBF8F2; border: 1px solid #D9CBB8; border-radius: 8px; }"
-        "QPushButton { background: #3B2A20; color: #F5F0E8; border: none;"
-        "  border-radius: 6px; padding: 6px 10px; }"
-        "QPushButton:hover { background: #6B4A2F; }"
-        "QListWidget { background: #FBF8F2; color: #3B2A20; border: 1px solid #D9CBB8;"
+    setStyleSheet(
+        "QWidget { font-family: 'Montserrat', 'Segoe UI', sans-serif; font-style: normal; }"
+        "QMainWindow, QWidget#host { background-color: #F4E6E2; border: none; }"
+        "QDockWidget, QTabWidget, QTabWidget::pane, QWidget#rightPanelPage { background-color: #CFBEBA; border: none; }"
+        "QDockWidget::title { background: #CFBEBA; color: #4A2121; padding: 6px 10px; font-weight: 700; }"
+        "QLabel { color: #4A2121; }"
+        "QLineEdit, QComboBox, QDoubleSpinBox { background: #FAF4F2; color: #4A2121;"
+        "  border: 1px solid #DFC9C3; border-radius: 6px; padding: 5px; }"
+        "QLineEdit:focus, QComboBox:focus, QDoubleSpinBox:focus { border: 1px solid #D55B39; }"
+        "QFrame#card { background: #FAF4F2; border: 1px solid #DFC9C3; border-radius: 8px; }"
+        "QFrame#card:hover { border: 1px solid #D55B39; }"
+        "QPushButton { background: #4A2121; color: #F4E6E2; border: none;"
+        "  border-radius: 6px; padding: 6px 10px; font-weight: 600; }"
+        "QPushButton:hover { background: #D55B39; color: #FAF4F2; }"
+        "QListWidget { background: #FAF4F2; color: #4A2121; border: 1px solid #DFC9C3;"
         "  border-radius: 6px; }"
-        "QListWidget::item:selected { background: #D9CBB8; color: #3B2A20; }"
-        "QPushButton:disabled { background: #BFB3A3; color: #F5F0E8; }"
-        "QTabBar::tab { background: #E8DECF; color: #3B2A20; padding: 6px 12px; }"
-        "QTabBar::tab:selected { background: #FBF8F2; }"
+        "QListWidget::item:selected { background: #D55B39; color: #FAF4F2; }"
+        "QPushButton:disabled { background: #D8C5BF; color: #FAF4F2; }"
+        "QTabBar::tab { background: #EAD6D0; color: #4A2121; padding: 7px 14px;"
+        "  border-top-left-radius: 6px; border-top-right-radius: 6px; margin-right: 2px; }"
+        "QTabBar::tab:selected { background: #FAF4F2; color: #BD0000; font-weight: 700;"
+        "  border-bottom: 2px solid #D55B39; }"
+        "QStatusBar { background: #EAD6D0; color: #4A2121; }"
         "QScrollArea { border: none; }");
 
     QWidget* central = new QWidget;
@@ -80,11 +88,16 @@ CatalogWindow::CatalogWindow(const QString& sourceDir, QWidget* parent)
 
     // --- Başlık ve arama ---
     QLabel* title = new QLabel("Style Studio");
-    title->setStyleSheet("font-size: 28px; font-weight: 600;");
+    title->setStyleSheet(
+        "font-family: 'Playfair Display Black', 'Bodoni MT Black', 'Georgia', serif;"
+        "font-size: 54px; font-weight: 900; color: #BD0000; letter-spacing: 1.5px;");
     QHBoxLayout* header = new QHBoxLayout;
     header->addWidget(title);
     header->addStretch();
     QPushButton* addClothingBtn = new QPushButton("+ Kıyafet ekle");
+    addClothingBtn->setStyleSheet(
+        "QPushButton { background: #BD0000; color: #FAF4F2; font-weight: 700; padding: 8px 16px; }"
+        "QPushButton:hover { background: #D55B39; color: #FAF4F2; }");
     header->addWidget(addClothingBtn);
     root->addLayout(header);
     connect(addClothingBtn, &QPushButton::clicked, this, [this] { addUserClothing(); });
@@ -134,6 +147,7 @@ CatalogWindow::CatalogWindow(const QString& sourceDir, QWidget* parent)
     root->addLayout(filters);
 
     resultLabel_ = new QLabel;
+    resultLabel_->setStyleSheet("color: #D55B39; font-weight: 600;");
     root->addWidget(resultLabel_);
 
     // --- Kart ızgarası ---
@@ -155,10 +169,17 @@ CatalogWindow::CatalogWindow(const QString& sourceDir, QWidget* parent)
     // Sağ taraftaki kombin panosu
     panel_ = new OutfitPanel(items_, editor_, outfits_, sourceDir_);
     reviewPanel_ = new ReviewPanel(items_, reviewQueue_, sourceDir_);
+    panel_->setAttribute(Qt::WA_StyledBackground, true);
+    reviewPanel_->setAttribute(Qt::WA_StyledBackground, true);
+    panel_->setObjectName("rightPanelPage");
+    reviewPanel_->setObjectName("rightPanelPage");
+
     QTabWidget* tabs = new QTabWidget;
+    tabs->setAttribute(Qt::WA_StyledBackground, true);
     tabs->addTab(panel_, "Kombin");
     tabs->addTab(reviewPanel_, "İnceleme sırası");
     QDockWidget* dock = new QDockWidget("Panel", this);
+    dock->setAttribute(Qt::WA_StyledBackground, true);
     dock->setWidget(tabs);
     dock->setFeatures(QDockWidget::NoDockWidgetFeatures);
     addDockWidget(Qt::RightDockWidgetArea, dock);
@@ -262,11 +283,16 @@ QWidget* CatalogWindow::makeCard(const Clothing& c) {
 
     QLabel* name = new QLabel(QString::fromStdString(c.name));
     name->setWordWrap(true);
-    name->setStyleSheet("font-weight: 600;");
+    name->setStyleSheet("font-family: 'Montserrat', 'Segoe UI', sans-serif; font-size: 15px; font-weight: 700; color: #4A2121;");
     lay->addWidget(name);
 
-    lay->addWidget(new QLabel(catText(c.category) + " · " + colText(c.color)));
-    lay->addWidget(new QLabel(QString::number(c.price, 'f', 0) + " TL"));
+    QLabel* metaLabel = new QLabel(catText(c.category) + " · " + colText(c.color));
+    metaLabel->setStyleSheet("font-family: 'Montserrat', 'Segoe UI', sans-serif; font-size: 12px; font-weight: 400; color: #4A2121;");
+    lay->addWidget(metaLabel);
+
+    QLabel* priceLabel = new QLabel(QString::number(c.price, 'f', 0) + " TL");
+    priceLabel->setStyleSheet("color: #BD0000; font-size: 13px; font-weight: 700;");
+    lay->addWidget(priceLabel);
 
     const int id = c.id;
     QPushButton* add = new QPushButton("Kombine ekle");
@@ -274,15 +300,21 @@ QWidget* CatalogWindow::makeCard(const Clothing& c) {
     lay->addWidget(add);
 
     QPushButton* rec = new QPushButton("Uyumlu ürünler");
+    rec->setStyleSheet("QPushButton { background: #D55B39; color: #FAF4F2; }"
+                       "QPushButton:hover { background: #4A2121; }");
     connect(rec, &QPushButton::clicked, this, [this, id] { showRecommendations(id); });
     lay->addWidget(rec);
+
     QPushButton* later = new QPushButton("Sonra bak");
+    later->setStyleSheet("QPushButton { background: #EAD6D0; color: #4A2121; }"
+                         "QPushButton:hover { background: #D55B39; color: #FAF4F2; }");
     connect(later, &QPushButton::clicked, this, [this, id] { queueForLater(id); });
     lay->addWidget(later);
+
     if (c.isUserAdded) {
         QPushButton* del = new QPushButton("Sil");
-        del->setStyleSheet("QPushButton { background: #8B3A3A; }"
-                           "QPushButton:hover { background: #A64B4B; }");
+        del->setStyleSheet("QPushButton { background: #BD0000; color: #FAF4F2; }"
+                           "QPushButton:hover { background: #4A2121; }");
         connect(del, &QPushButton::clicked, this, [this, id] { deleteUserClothing(id); });
         lay->addWidget(del);
     }
@@ -316,6 +348,7 @@ void CatalogWindow::showRecommendations(int id) {
     dlg->setAttribute(Qt::WA_DeleteOnClose);
     dlg->setWindowTitle("Uyumlu ürünler");
     dlg->resize(460, 600);
+    dlg->setStyleSheet("QDialog { background-color: #F4E6E2; }");
     QVBoxLayout* lay = new QVBoxLayout(dlg);
 
     QLabel* head = new QLabel(QString("Seçilen: %1\nBFS ile bulunan uyumlu ürünler:")
@@ -356,6 +389,8 @@ void CatalogWindow::showRecommendations(int id) {
     QHBoxLayout* buttons = new QHBoxLayout;
     QPushButton* addBtn = new QPushButton("Kombine ekle");
     QPushButton* closeBtn = new QPushButton("Kapat");
+    closeBtn->setStyleSheet("QPushButton { background: #EAD6D0; color: #4A2121; }"
+                            "QPushButton:hover { background: #D55B39; color: #FAF4F2; }");
     buttons->addWidget(addBtn);
     buttons->addWidget(closeBtn);
     lay->addLayout(buttons);
