@@ -17,7 +17,6 @@ ReviewPanel::ReviewPanel(const ClothingManager& items, ReviewQueue& queue,
     QLabel* title = new QLabel("İnceleme sırası");
     title->setStyleSheet("font-size: 20px; font-weight: 600;");
     root->addWidget(title);
-    root->addWidget(new QLabel("Karttaki \"Sonra bak\" ile eklenenler,\neklenme sırasıyla incelenir (FIFO)."));
 
     list_ = new QListWidget;
     list_->setIconSize(QSize(48, 60));
