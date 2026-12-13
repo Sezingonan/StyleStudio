@@ -6,7 +6,7 @@
     "imagePath": "images/1001.jpg",
     "isUserAdded": false,
     "name": "Gri Tişört",
-    "price": 270.0,
+    "price": 690.0,
     "productUrl": "",
     "season": "All",
     "style": "Casual"
@@ -18,7 +18,7 @@
     "imagePath": "images/1002.jpg",
     "isUserAdded": false,
     "name": "Lacivert Gömlek",
-    "price": 650.0,
+    "price": 2190.0,
     "productUrl": "",
     "season": "All",
     "style": "Formal"
@@ -30,7 +30,7 @@
     "imagePath": "images/1003.jpg",
     "isUserAdded": false,
     "name": "Mavi Sweatshirt",
-    "price": 850.0,
+    "price": 1390.0,
     "productUrl": "",
     "season": "Autumn",
     "style": "Street"
@@ -42,7 +42,7 @@
     "imagePath": "images/1004.jpg",
     "isUserAdded": false,
     "name": "Mavi Kazak",
-    "price": 870.0,
+    "price": 2190.0,
     "productUrl": "",
     "season": "Winter",
     "style": "Classic"
@@ -54,7 +54,7 @@
     "imagePath": "images/1005.jpg",
     "isUserAdded": false,
     "name": "Pembe Bluz",
-    "price": 1030.0,
+    "price": 1890.0,
     "productUrl": "",
     "season": "Spring",
     "style": "Formal"
@@ -66,7 +66,7 @@
     "imagePath": "images/1006.jpg",
     "isUserAdded": false,
     "name": "Gri Spor Tişört",
-    "price": 380.0,
+    "price": 1090.0,
     "productUrl": "",
     "season": "Summer",
     "style": "Sport"
@@ -78,7 +78,7 @@
     "imagePath": "images/1007.jpg",
     "isUserAdded": false,
     "name": "Kırmızı Polo Yaka Tişört",
-    "price": 460.0,
+    "price": 1690.0,
     "productUrl": "",
     "season": "Summer",
     "style": "Casual"
@@ -90,7 +90,7 @@
     "imagePath": "images/1008.jpg",
     "isUserAdded": false,
     "name": "Gri Pantolon",
-    "price": 710.0,
+    "price": 2190.0,
     "productUrl": "",
     "season": "All",
     "style": "Casual"
@@ -102,7 +102,7 @@
     "imagePath": "images/1009.jpg",
     "isUserAdded": false,
     "name": "Lacivert Kot Pantolon",
-    "price": 1300.0,
+    "price": 1890.0,
     "productUrl": "",
     "season": "All",
     "style": "Street"
@@ -114,7 +114,7 @@
     "imagePath": "images/1010.jpg",
     "isUserAdded": false,
     "name": "Gri Şort",
-    "price": 720.0,
+    "price": 1690.0,
     "productUrl": "",
     "season": "Summer",
     "style": "Casual"
@@ -126,7 +126,7 @@
     "imagePath": "images/1011.jpg",
     "isUserAdded": false,
     "name": "Kırmızı Etek",
-    "price": 1130.0,
+    "price": 1690.0,
     "productUrl": "",
     "season": "Spring",
     "style": "Classic"
@@ -138,7 +138,7 @@
     "imagePath": "images/1012.jpg",
     "isUserAdded": false,
     "name": "Sarı Eşofman Altı",
-    "price": 710.0,
+    "price": 1390.0,
     "productUrl": "",
     "season": "Autumn",
     "style": "Sport"
@@ -150,7 +150,7 @@
     "imagePath": "images/1013.jpg",
     "isUserAdded": false,
     "name": "Beyaz Kumaş Pantolon",
-    "price": 1190.0,
+    "price": 3590.0,
     "productUrl": "",
     "season": "All",
     "style": "Classic"
@@ -162,7 +162,7 @@
     "imagePath": "images/1014.jpg",
     "isUserAdded": false,
     "name": "Lacivert Palazzo Pantolon",
-    "price": 780.0,
+    "price": 1990.0,
     "productUrl": "",
     "season": "Summer",
     "style": "Casual"
@@ -174,7 +174,7 @@
     "imagePath": "images/1015.jpg",
     "isUserAdded": false,
     "name": "Yeşil Ceket",
-    "price": 3400.0,
+    "price": 3290.0,
     "productUrl": "",
     "season": "Spring",
     "style": "Classic"
@@ -186,7 +186,7 @@
     "imagePath": "images/1016.jpg",
     "isUserAdded": false,
     "name": "Gri Mont",
-    "price": 4460.0,
+    "price": 2190.0,
     "productUrl": "",
     "season": "Winter",
     "style": "Casual"
@@ -198,7 +198,7 @@
     "imagePath": "images/1017.jpg",
     "isUserAdded": false,
     "name": "Siyah Palto",
-    "price": 5600.0,
+    "price": 4290.0,
     "productUrl": "",
     "season": "Winter",
     "style": "Formal"
@@ -210,7 +210,7 @@
     "imagePath": "images/1018.jpg",
     "isUserAdded": false,
     "name": "Gri Hırka",
-    "price": 1550.0,
+    "price": 1990.0,
     "productUrl": "",
     "season": "Autumn",
     "style": "Casual"
@@ -222,7 +222,7 @@
     "imagePath": "images/1019.jpg",
     "isUserAdded": false,
     "name": "Siyah Trençkot",
-    "price": 2560.0,
+    "price": 4290.0,
     "productUrl": "",
     "season": "Spring",
     "style": "Formal"
@@ -234,7 +234,7 @@
     "imagePath": "images/1020.jpg",
     "isUserAdded": false,
     "name": "Kırmızı Deri Ceket",
-    "price": 6310.0,
+    "price": 2490.0,
     "productUrl": "",
     "season": "Autumn",
     "style": "Casual"
@@ -246,7 +246,7 @@
     "imagePath": "images/1021.jpg",
     "isUserAdded": false,
     "name": "Bej Sneaker",
-    "price": 1640.0,
+    "price": 2290.0,
     "productUrl": "",
     "season": "All",
     "style": "Street"
@@ -258,7 +258,7 @@
     "imagePath": "images/1022.jpg",
     "isUserAdded": false,
     "name": "Beyaz Bot",
-    "price": 3250.0,
+    "price": 4490.0,
     "productUrl": "",
     "season": "Winter",
     "style": "Casual"
@@ -270,7 +270,7 @@
     "imagePath": "images/1023.jpg",
     "isUserAdded": false,
     "name": "Bej Loafer",
-    "price": 2420.0,
+    "price": 3790.0,
     "productUrl": "",
     "season": "All",
     "style": "Formal"
@@ -282,7 +282,7 @@
     "imagePath": "images/1024.jpg",
     "isUserAdded": false,
     "name": "Kahverengi Topuklu Ayakkabı",
-    "price": 2390.0,
+    "price": 3190.0,
     "productUrl": "",
     "season": "Spring",
     "style": "Formal"
@@ -294,7 +294,7 @@
     "imagePath": "images/1025.jpg",
     "isUserAdded": false,
     "name": "Gri Spor Ayakkabı",
-    "price": 2480.0,
+    "price": 2590.0,
     "productUrl": "",
     "season": "All",
     "style": "Sport"
@@ -306,7 +306,7 @@
     "imagePath": "images/1026.jpg",
     "isUserAdded": false,
     "name": "Bej Sandalet",
-    "price": 730.0,
+    "price": 3190.0,
     "productUrl": "",
     "season": "Summer",
     "style": "Casual"
@@ -318,7 +318,7 @@
     "imagePath": "images/1027.jpg",
     "isUserAdded": false,
     "name": "Gri Sırt Çantası",
-    "price": 1950.0,
+    "price": 2290.0,
     "productUrl": "",
     "season": "All",
     "style": "Casual"
@@ -330,7 +330,7 @@
     "imagePath": "images/1028.jpg",
     "isUserAdded": false,
     "name": "Lacivert Omuz Çantası",
-    "price": 1980.0,
+    "price": 3790.0,
     "productUrl": "",
     "season": "All",
     "style": "Classic"
@@ -342,7 +342,7 @@
     "imagePath": "images/1029.jpg",
     "isUserAdded": false,
     "name": "Bej El Çantası",
-    "price": 1450.0,
+    "price": 1790.0,
     "productUrl": "",
     "season": "All",
     "style": "Formal"
@@ -354,7 +354,7 @@
     "imagePath": "images/1030.jpg",
     "isUserAdded": false,
     "name": "Kırmızı Çapraz Çanta",
-    "price": 1240.0,
+    "price": 3790.0,
     "productUrl": "",
     "season": "All",
     "style": "Casual"
@@ -366,7 +366,7 @@
     "imagePath": "images/1031.jpg",
     "isUserAdded": false,
     "name": "Siyah Spor Çanta",
-    "price": 920.0,
+    "price": 2290.0,
     "productUrl": "",
     "season": "All",
     "style": "Sport"
@@ -378,7 +378,7 @@
     "imagePath": "images/1032.jpg",
     "isUserAdded": false,
     "name": "Siyah Kemer",
-    "price": 330.0,
+    "price": 1890.0,
     "productUrl": "",
     "season": "All",
     "style": "Classic"
@@ -390,7 +390,7 @@
     "imagePath": "images/1033.jpg",
     "isUserAdded": false,
     "name": "Gri Şapka",
-    "price": 550.0,
+    "price": 1090.0,
     "productUrl": "",
     "season": "Summer",
     "style": "Casual"
@@ -402,7 +402,7 @@
     "imagePath": "images/1034.jpg",
     "isUserAdded": false,
     "name": "Siyah Eşarp",
-    "price": 750.0,
+    "price": 1390.0,
     "productUrl": "",
     "season": "Winter",
     "style": "Classic"
@@ -414,7 +414,7 @@
     "imagePath": "images/1035.jpg",
     "isUserAdded": false,
     "name": "Lacivert Güneş Gözlüğü",
-    "price": 1170.0,
+    "price": 950.0,
     "productUrl": "",
     "season": "Summer",
     "style": "Street"
@@ -426,7 +426,7 @@
     "imagePath": "images/1036.jpg",
     "isUserAdded": false,
     "name": "Yeşil Saat",
-    "price": 3720.0,
+    "price": 12780.0,
     "productUrl": "",
     "season": "All",
     "style": "Classic"
@@ -438,7 +438,7 @@
     "imagePath": "images/1037.jpg",
     "isUserAdded": false,
     "name": "Pembe Atkı",
-    "price": 320.0,
+    "price": 1890.0,
     "productUrl": "",
     "season": "Winter",
     "style": "Casual"
@@ -450,7 +450,7 @@
     "imagePath": "images/1038.jpg",
     "isUserAdded": false,
     "name": "Beyaz Bere",
-    "price": 260.0,
+    "price": 1890.0,
     "productUrl": "",
     "season": "Winter",
     "style": "Street"
@@ -462,7 +462,7 @@
     "imagePath": "images/1039.jpg",
     "isUserAdded": false,
     "name": "Beyaz Tişört",
-    "price": 270.0,
+    "price": 690.0,
     "productUrl": "",
     "season": "All",
     "style": "Street"
@@ -474,7 +474,7 @@
     "imagePath": "images/1040.jpg",
     "isUserAdded": false,
     "name": "Sarı Gömlek",
-    "price": 1060.0,
+    "price": 2190.0,
     "productUrl": "",
     "season": "All",
     "style": "Formal"
@@ -486,7 +486,7 @@
     "imagePath": "images/1041.jpg",
     "isUserAdded": false,
     "name": "Pembe Sweatshirt",
-    "price": 1290.0,
+    "price": 1090.0,
     "productUrl": "",
     "season": "Autumn",
     "style": "Street"
@@ -498,7 +498,7 @@
     "imagePath": "images/1042.jpg",
     "isUserAdded": false,
     "name": "Beyaz Kazak",
-    "price": 1160.0,
+    "price": 1890.0,
     "productUrl": "",
     "season": "Winter",
     "style": "Classic"
@@ -510,7 +510,7 @@
     "imagePath": "images/1043.jpg",
     "isUserAdded": false,
     "name": "Yeşil Bluz",
-    "price": 890.0,
+    "price": 1990.0,
     "productUrl": "",
     "season": "Spring",
     "style": "Classic"
@@ -522,7 +522,7 @@
     "imagePath": "images/1044.jpg",
     "isUserAdded": false,
     "name": "Kırmızı Spor Tişört",
-    "price": 560.0,
+    "price": 1090.0,
     "productUrl": "",
     "season": "Summer",
     "style": "Sport"
@@ -534,7 +534,7 @@
     "imagePath": "images/1045.jpg",
     "isUserAdded": false,
     "name": "Bej Polo Yaka Tişört",
-    "price": 420.0,
+    "price": 1890.0,
     "productUrl": "",
     "season": "Summer",
     "style": "Classic"
@@ -546,7 +546,7 @@
     "imagePath": "images/1046.jpg",
     "isUserAdded": false,
     "name": "Yeşil Pantolon",
-    "price": 800.0,
+    "price": 2890.0,
     "productUrl": "",
     "season": "All",
     "style": "Casual"
@@ -558,7 +558,7 @@
     "imagePath": "images/1047.jpg",
     "isUserAdded": false,
     "name": "Sarı Kot Pantolon",
-    "price": 1470.0,
+    "price": 2890.0,
     "productUrl": "",
     "season": "All",
     "style": "Casual"
@@ -570,7 +570,7 @@
     "imagePath": "images/1048.jpg",
     "isUserAdded": false,
     "name": "Lacivert Şort",
-    "price": 340.0,
+    "price": 1290.0,
     "productUrl": "",
     "season": "Summer",
     "style": "Casual"
@@ -582,7 +582,7 @@
     "imagePath": "images/1049.jpg",
     "isUserAdded": false,
     "name": "Sarı Etek",
-    "price": 930.0,
+    "price": 2590.0,
     "productUrl": "",
     "season": "Spring",
     "style": "Formal"
@@ -594,7 +594,7 @@
     "imagePath": "images/1050.jpg",
     "isUserAdded": false,
     "name": "Beyaz Eşofman Altı",
-    "price": 680.0,
+    "price": 1690.0,
     "productUrl": "",
     "season": "Autumn",
     "style": "Sport"
@@ -606,7 +606,7 @@
     "imagePath": "images/1051.jpg",
     "isUserAdded": false,
     "name": "Gri Kumaş Pantolon",
-    "price": 1800.0,
+    "price": 2890.0,
     "productUrl": "",
     "season": "All",
     "style": "Classic"
@@ -618,7 +618,7 @@
     "imagePath": "images/1052.jpg",
     "isUserAdded": false,
     "name": "Sarı Palazzo Pantolon",
-    "price": 1320.0,
+    "price": 3590.0,
     "productUrl": "",
     "season": "Summer",
     "style": "Street"
@@ -630,7 +630,7 @@
     "imagePath": "images/1053.jpg",
     "isUserAdded": false,
     "name": "Gri Ceket",
-    "price": 2520.0,
+    "price": 6290.0,
     "productUrl": "",
     "season": "Spring",
     "style": "Formal"
@@ -642,7 +642,7 @@
     "imagePath": "images/1054.jpg",
     "isUserAdded": false,
     "name": "Bej Mont",
-    "price": 4430.0,
+    "price": 4890.0,
     "productUrl": "",
     "season": "Winter",
     "style": "Street"
@@ -654,7 +654,7 @@
     "imagePath": "images/1055.jpg",
     "isUserAdded": false,
     "name": "Kahverengi Palto",
-    "price": 5990.0,
+    "price": 6690.0,
     "productUrl": "",
     "season": "Winter",
     "style": "Formal"
@@ -666,7 +666,7 @@
     "imagePath": "images/1056.jpg",
     "isUserAdded": false,
     "name": "Kırmızı Hırka",
-    "price": 1150.0,
+    "price": 4890.0,
     "productUrl": "",
     "season": "Autumn",
     "style": "Casual"
@@ -678,7 +678,7 @@
     "imagePath": "images/1057.jpg",
     "isUserAdded": false,
     "name": "Kahverengi Trençkot",
-    "price": 2080.0,
+    "price": 4290.0,
     "productUrl": "",
     "season": "Spring",
     "style": "Classic"
@@ -690,7 +690,7 @@
     "imagePath": "images/1058.jpg",
     "isUserAdded": false,
     "name": "Yeşil Deri Ceket",
-    "price": 5280.0,
+    "price": 3590.0,
     "productUrl": "",
     "season": "Autumn",
     "style": "Casual"
@@ -702,7 +702,7 @@
     "imagePath": "images/1059.jpg",
     "isUserAdded": false,
     "name": "Kırmızı Sneaker",
-    "price": 1840.0,
+    "price": 2890.0,
     "productUrl": "",
     "season": "All",
     "style": "Street"
@@ -714,7 +714,7 @@
     "imagePath": "images/1060.jpg",
     "isUserAdded": false,
     "name": "Siyah Bot",
-    "price": 3920.0,
+    "price": 3120.0,
     "productUrl": "",
     "season": "Winter",
     "style": "Classic"
