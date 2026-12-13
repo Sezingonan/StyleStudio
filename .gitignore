@@ -6,3 +6,4 @@ out/
 CMakeUserPresets.json
 build_release/
 build_gui/
+images/*.jpg
