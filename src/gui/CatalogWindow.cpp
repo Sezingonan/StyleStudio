@@ -81,6 +81,26 @@ CatalogWindow::CatalogWindow(const QString& sourceDir, QWidget* parent)
         "QTabBar::tab:selected { background: #FAF4F2; color: #BD0000; font-weight: 700;"
         "  border-bottom: 2px solid #D55B39; }"
         "QStatusBar { background: #EAD6D0; color: #4A2121; }"
+        // Açılır liste: yazılar görünsün
+        "QComboBox QAbstractItemView { background: #FAF4F2; color: #4A2121;"
+        "  selection-background-color: #EAD6D0; selection-color: #4A2121;"
+        "  border: 1px solid #DFC9C3; outline: 0; }"
+        "QComboBox QAbstractItemView::item { color: #4A2121; min-height: 24px; }"
+        // Combobox oku
+        "QComboBox::drop-down { border: none; width: 24px; }"
+        // Min/Max kutuları: artı-eksi düğmeleri
+        "QDoubleSpinBox::up-button, QDoubleSpinBox::down-button {"
+        "  width: 18px; border: none; background: #EAD6D0; }"
+        "QDoubleSpinBox::up-button { border-top-right-radius: 5px; }"
+        "QDoubleSpinBox::down-button { border-bottom-right-radius: 5px; }"
+        "QDoubleSpinBox::up-button:hover, QDoubleSpinBox::down-button:hover {"
+        "  background: #D55B39; }"
+        "QDoubleSpinBox::up-arrow { width: 0; height: 0;"
+        "  border-left: 4px solid transparent; border-right: 4px solid transparent;"
+        "  border-bottom: 5px solid #4A2121; }"
+        "QDoubleSpinBox::down-arrow { width: 0; height: 0;"
+        "  border-left: 4px solid transparent; border-right: 4px solid transparent;"
+        "  border-top: 5px solid #4A2121; }"
         "QScrollArea { border: none; }");
 
     QWidget* central = new QWidget;
