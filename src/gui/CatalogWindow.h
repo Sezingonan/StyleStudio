@@ -13,6 +13,7 @@ class QComboBox;
 class QDoubleSpinBox;
 class QGridLayout;
 class QLabel;
+class QScrollArea;
 class QLineEdit;
 class QStringListModel;
 class QWidget;
@@ -62,5 +63,7 @@ private:
     QLabel* resultLabel_ = nullptr;
     QWidget* gridHost_ = nullptr;
     QGridLayout* grid_ = nullptr;
+    QScrollArea* scroll_ = nullptr;
+    int cardWidth_ = 200;
     QStringListModel* suggestModel_ = nullptr;
 };

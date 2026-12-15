@@ -174,12 +174,13 @@ CatalogWindow::CatalogWindow(const QString& sourceDir, QWidget* parent)
     gridHost_ = new QWidget;
     gridHost_->setObjectName("host");
     grid_ = new QGridLayout(gridHost_);
-    grid_->setAlignment(Qt::AlignTop | Qt::AlignLeft);
+    grid_->setAlignment(Qt::AlignTop);
+    grid_->setContentsMargins(0, 0, 6, 0);
     grid_->setSpacing(12);
-    QScrollArea* scroll = new QScrollArea;
-    scroll->setWidgetResizable(true);
-    scroll->setWidget(gridHost_);
-    root->addWidget(scroll, 1);
+    scroll_ = new QScrollArea;
+    scroll_->setWidgetResizable(true);
+    scroll_->setWidget(gridHost_);
+    root->addWidget(scroll_, 1);
 
     setCentralWidget(central);
 
@@ -273,9 +274,12 @@ void CatalogWindow::refresh() {
         delete item;
     }
 
-    // Sütun sayısı: ızgara alanının genişliğine göre (kart 200 px + boşluk)
-    const int usable = std::max(400, width() - 380);  // sağ panel ~380 px
-    const int columns = std::max(1, usable / 215);
+        // Izgara alanının gerçek genişliği; kartlar bu alanı eşit paylaşır
+    int usable = scroll_ ? scroll_->viewport()->width() - 12 : width() - 380;
+    usable = std::max(usable, 220);
+    const int spacing = 12;
+    const int columns = std::max(1, (usable + spacing) / (200 + spacing));
+    cardWidth_ = (usable - spacing * (columns - 1)) / columns;
     const int shown = static_cast<int>(std::min<std::size_t>(result.size(), kMaxCards));
     for (int i = 0; i < shown; ++i) {
         grid_->addWidget(makeCard(result[static_cast<std::size_t>(i)]), i / columns, i % columns);
@@ -287,13 +291,14 @@ void CatalogWindow::refresh() {
 }
 
 QPixmap CatalogWindow::cardPixmap(const Clothing& c) const {
-    return productPixmap(c, sourceDir_, 170, 210);
+    const int w = cardWidth_ - 30;
+    return productPixmap(c, sourceDir_, w, static_cast<int>(w * 1.23));
 }
 
 QWidget* CatalogWindow::makeCard(const Clothing& c) {
     QFrame* card = new QFrame;
     card->setObjectName("card");
-    card->setFixedWidth(200);
+    card->setFixedWidth(cardWidth_);
     QVBoxLayout* lay = new QVBoxLayout(card);
 
     QLabel* img = new QLabel;
