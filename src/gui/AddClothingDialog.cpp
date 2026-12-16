@@ -21,6 +21,7 @@ using namespace style;
 AddClothingDialog::AddClothingDialog(int newId, const QString& sourceDir, QWidget* parent)
     : QDialog(parent), id_(newId), sourceDir_(sourceDir) {
     setWindowTitle("Kıyafet ekle");
+    setStyleSheet(gui::kDialogStyle);
     setMinimumWidth(420);
 
     QVBoxLayout* root = new QVBoxLayout(this);

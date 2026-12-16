@@ -477,9 +477,14 @@ void CatalogWindow::deleteUserClothing(int id) {
     if (!c || !c->isUserAdded) return;  // hazır ürünler silinemez
 
     const QString name = QString::fromStdString(c->name);
-    if (QMessageBox::question(this, "Ürünü sil",
-            QString("\"%1\" silinsin mi?").arg(name)) != QMessageBox::Yes)
-        return;
+    QMessageBox box(QMessageBox::Question, "Ürünü sil",
+                    QString("\"%1\" silinsin mi?").arg(name),
+                    QMessageBox::NoButton, this);
+    box.setStyleSheet(gui::kDialogStyle);
+    QPushButton* yes = box.addButton("Evet", QMessageBox::YesRole);
+    box.addButton("Hayır", QMessageBox::NoRole);
+    box.exec();
+    if (box.clickedButton() != yes) return;
 
     editor_.remove(id);          // açık kombindeyse çıkar
     if (!items_.remove(id)) return;

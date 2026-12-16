@@ -11,6 +11,20 @@
 // Katalog ve kombin panosunun ortak yardımcıları.
 namespace gui {
 
+// Form ve onay pencereleri için uygulama paleti
+inline const char* kDialogStyle =
+    "QDialog, QMessageBox { background-color: #F4E6E2; }"
+    "QLabel { color: #4A2121; }"
+    "QLineEdit, QComboBox, QDoubleSpinBox { background: #FAF4F2; color: #4A2121;"
+    "  border: 1px solid #DFC9C3; border-radius: 6px; padding: 5px; }"
+    "QComboBox QAbstractItemView { background: #FAF4F2; color: #4A2121;"
+    "  selection-background-color: #EAD6D0; selection-color: #4A2121; }"
+    "QDoubleSpinBox::up-button, QDoubleSpinBox::down-button {"
+    "  width: 18px; border: none; background: #EAD6D0; }"
+    "QPushButton { background: #4A2121; color: #FAF4F2; border: none;"
+    "  border-radius: 6px; padding: 6px 14px; min-width: 60px; }"
+    "QPushButton:hover { background: #D55B39; }";
+
 struct CatLabel { style::Category value; const char* text; };
 inline const CatLabel kCats[] = {
     {style::Category::Top, "Üst giyim"},       {style::Category::Bottom, "Alt giyim"},
