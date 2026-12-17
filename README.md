@@ -6,6 +6,8 @@ Dijital gardırop ve kombin oluşturma uygulaması. İstanbul Medeniyet Ünivers
 
 ![Style Studio](docs/screenshot-gui.png)
 
+Blog Yazısı: https://medium.com/@sezingonan5/bir-moda-uygulamas%C4%B1yla-veri-yap%C4%B1lar%C4%B1n%C4%B1-%C3%B6%C4%9Frenmek-style-studio-0b72f37e8361?sharedUserId=sezingonan5
+
 ## Amaç
 
 Kullanıcı kıyafet kataloğunu arar, filtreler, sıralar. Seçtiği ürüne uyumlu ürünler önerilir. Ürünlerden kombin oluşturur, son işlemi geri alır, kombini kalıcı olarak kaydeder, kendi kıyafetlerini ekler.
