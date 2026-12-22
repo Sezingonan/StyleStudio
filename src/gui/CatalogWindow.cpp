@@ -376,7 +376,7 @@ void CatalogWindow::showRecommendations(int id) {
     dlg->setStyleSheet("QDialog { background-color: #F4E6E2; }");
     QVBoxLayout* lay = new QVBoxLayout(dlg);
 
-    QLabel* head = new QLabel(QString("Seçilen: %1\nBFS ile bulunan uyumlu ürünler:")
+    QLabel* head = new QLabel(QString("Seçilen: %1")
                                   .arg(QString::fromStdString(start->name)));
     head->setWordWrap(true);
     lay->addWidget(head);
